@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+    <title>2nd Quarter | Skills Test — Element Checker</title>
+    <style>
+        body {
+            background-color: #0b0c10;
+            color: #d3a625;
+            font-family: 'Cinzel', serif;
+            background-image: radial-gradient(circle, #1f2833 0%, #0b0c10 100%);
+            min-height: 100vh;
+        }
+        .navbar-hogwarts {
+            background-color: #12161f;
+            border-bottom: 2px solid #d3a625;
+        }
+        .navbar-hogwarts .navbar-brand,
+        .navbar-hogwarts .nav-link {
+            color: #d3a625;
+        }
+        .navbar-hogwarts .nav-link:hover,
+        .navbar-hogwarts .nav-link.active {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(243, 198, 35, 0.6);
+        }
+        .card-hogwarts {
+            background-color: #12161f;
+            border: 2px solid #d3a625;
+            box-shadow: 0 0 20px rgba(211, 166, 37, 0.2);
+        }
+        .form-control {
+            background-color: #1f2833;
+            border: 1px solid #d3a625;
+            color: #fff;
+        }
+        .form-control:focus {
+            background-color: #1f2833;
+            border-color: #f3c623;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(243, 198, 35, 0.4);
+        }
+        .form-control::placeholder {
+            color: #8c92a4;
+        }
+        .btn-hogwarts {
+            background-color: #740001;
+            color: #d3a625;
+            border: 1px solid #d3a625;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-hogwarts:hover {
+            background-color: #a20002;
+            color: #fff;
+            box-shadow: 0 0 10px #740001;
+        }
+        h3, h4, h5 {
+            font-family: 'IM Fell English SC', serif;
+            letter-spacing: 1.5px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-hogwarts sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ICT 10 Q2 Showcase</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#q2Nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="q2Nav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Homepage (Seatwork 1)</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="element-checker.html">Element Checker (Skills Test)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="club-members.html">School Club Members (Drill 2)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="meet-the-creator.html">Meet the Creator</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card card-hogwarts p-4 rounded-4">
+                    <div class="text-center mb-4">
+                        <h2 class="text-warning fw-bold" style="font-family: 'IM Fell English SC', serif; font-size: 2.5rem;">Element Checker</h2>
+                        <p class="text-light fst-italic" style="font-size: 0.95rem;">Skills Test &bull; Periodic Table &amp; Element Lookup</p>
+                    </div>
+
+                    <h3 class="mb-3 text-warning">Search an Element:</h3>
+                    <form class="mb-4" onsubmit="return false;">
+                        <div class="mb-3">
+                            <input type="text" id="element_input" class="form-control" placeholder="Enter symbol, name, or atomic number (e.g., Ca, Calcium, 20)">
+                        </div>
+                        <button type="button" id="element_btn" class="btn btn-hogwarts w-100 py-2">Inspect Element</button>
+                    </form>
+
+                    <div id="element_output" class="p-4 rounded-3 text-light" style="background-color: #1a472a; border: 1px solid #f3c623; font-size: 18px;">
+                        <em>✨ Enter a chemical symbol, element name, or atomic number above...</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="py">
+from pyscript import document, when
+
+ELEMENTS = [
+    {"number": 1, "symbol": "H", "name": "Hydrogen", "mass": "1.008 u", "group": "Group 1 (Nonmetal)"},
+    {"number": 2, "symbol": "He", "name": "Helium", "mass": "4.0026 u", "group": "Group 18 (Noble Gas)"},
+    {"number": 6, "symbol": "C", "name": "Carbon", "mass": "12.011 u", "group": "Group 14 (Reactive Nonmetal)"},
+    {"number": 7, "symbol": "N", "name": "Nitrogen", "mass": "14.007 u", "group": "Group 15 (Reactive Nonmetal)"},
+    {"number": 8, "symbol": "O", "name": "Oxygen", "mass": "15.999 u", "group": "Group 16 (Reactive Nonmetal)"},
+    {"number": 11, "symbol": "Na", "name": "Sodium", "mass": "22.990 u", "group": "Group 1 (Alkali Metal)"},
+    {"number": 12, "symbol": "Mg", "name": "Magnesium", "mass": "24.305 u", "group": "Group 2 (Alkaline Earth Metal)"},
+    {"number": 20, "symbol": "Ca", "name": "Calcium", "mass": "40.078 u", "group": "Group 2 (Alkaline Earth Metal)"},
+    {"number": 26, "symbol": "Fe", "name": "Iron", "mass": "55.845 u", "group": "Group 8 (Transition Metal)"},
+    {"number": 29, "symbol": "Cu", "name": "Copper", "mass": "63.546 u", "group": "Group 11 (Transition Metal)"},
+]
+
+@when("click", "#element_btn")
+def check_element(event):
+    query = document.querySelector("#element_input").value.strip().lower()
+    out = document.querySelector("#element_output")
+
+    if not query:
+        out.innerHTML = "<span class='text-warning fw-semibold'>⚠️ Please enter a symbol, name, or atomic number.</span>"
+        return
+
+    found = next(
+        (
+            el for el in ELEMENTS
+            if str(el["number"]) == query or el["symbol"].lower() == query or el["name"].lower() == query
+        ),
+        None
+    )
+
+    if found:
+        out.innerHTML = f"""
+            <h4 class="fw-bold mb-2 text-warning">⚡ {found['name']} ({found['symbol']})</h4>
+            <p class="mb-1"><strong>Atomic Number:</strong> {found['number']}</p>
+            <p class="mb-1"><strong>Atomic Mass:</strong> {found['mass']}</p>
+            <p class="mb-0"><strong>Classification:</strong> {found['group']}</p>
+        """
+    else:
+        out.innerHTML = f"<span class='text-warning fw-semibold'>Element \"{query}\" was not found in the current table list.</span>"
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
